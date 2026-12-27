@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перенаправление...</title>
+    
+    <!-- Основной способ перенаправления (через 0 секунд) -->
+    <meta http-equiv="refresh" content="0; url=https://example.com">
+    
+    <!-- Запасной способ на JavaScript (срабатывает мгновенно) -->
+    <script type="text/javascript">
+        window.location.replace("https://example.com");
+    </script>
+</head>
+<body>
+    <p>Если перенаправление не произошло автоматически, <a href="https://example.com">нажмите здесь</a>.</p>
+</body>
+</html>
