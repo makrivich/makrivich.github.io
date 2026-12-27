@@ -78,17 +78,8 @@ for s in open('9.txt'):
         if a[0]+a[-1]!=a[1]+a[2]:
             k+=1
 print(k)
-
 #10
-from ipaddress import*
-net=ip_network('68.203.243.87/255.255.224.0',0)
-print(net[0])
-
-k=0
-from ipaddress import*
-for mask in range(1,33):
-    net=ip_network(f'68.203.243.87/{mask}',0)
-    print(net)
+#руками
 
 #11
 # ==========================================
@@ -170,48 +161,136 @@ for x in range(10**6,0,-1):
 #руками
 
 #13
-# ==========================================
-# Траектория не содержит числа 7 и содержит 10 (от 25 к 3)
-# ==========================================
+# 13.1 ЕГЭ-2026 (Адрес сети, сумма октетов)
+# ========================================
+from ipaddress import *
 
-def f(x,y):
-    if x==y: return 1
-    if x<y: return 0
-    if x==7: return 0
-    return f(x-1,y)+f(x-4,y)+f(x//2,y)
-print(f(25,10)*f(10,3))
+net = ip_network('64.237.228.143/255.255.248.0', 0)
+print(sum(int(x) for x in str(net[0]).split('.')))
 
 
-# ==========================================
-# 23.30051 СтатГрад 12.05.2025 базовый уровень (Количество программ, Ограничение на траекторию)
-# Траектория содержит хотя бы одно из чисел – 14 или 19
-# ==========================================
+# 13.2 ЕГЭ-2026 (Широковещательный адрес, сумма октетов)
+# ========================================
+from ipaddress import *
 
-def f(x, y):
-    if x == y: return 1
-    if x > y or x==7: return 0
-    return f(x+3, y)+f(x+5,y)+f(x*2,y)
-x14 = f(4,14)*f(14,31)
-x19 = f(4,19)*f(19,31)
-two = f(4,14)*f(14,19)*f(19,31)
-print(x14+x19-two)
+net = ip_network('185.249.55.138/255.255.192.0', 0)
+print(sum(int(x) for x in str(net[-1]).split('.')))
 
 
-# ==========================================
-# 23.50026 Сборник С. С. Крылова 2026 (Количество программ)
-# Команда «Поменяй местами» (цифра разряда десятков меньше цифры в разряде единиц)
-# ==========================================
+# 13.3 Апробация-2026 (Наибольший IP узла без разделителей)
+# ========================================
+from ipaddress import *
 
-#x=125(1 сотни[0]индекс, 2 десятки[1]индекс, 5 единицы[3]индекс)
-def f(x,y):
-    if x==y: return 1
-    if x>y: return 0
-    s=str(x) #получаем строковое прдеставление x
-    if s[1]<s[2]:#если цифра в разряде десятков < цифры в единицах
-        return f(x+1,y)+f(int(s[0]+s[2]+s[1]),y)
-    else:
-        return f(x+1,y)#используем только первую команду
-print(f(110,154))
+net = ip_network('146.180.173.153/255.192.0.0', 0)
+print(str(net[-2]).replace('.', ''))
+
+
+# 13.4 Открытый вариант-2026 (Наименьший IP узла, сумма октетов)
+# ========================================
+from ipaddress import *
+
+net = ip_network('68.203.243.87/255.255.224.0', 0)
+print(sum(int(x) for x in str(net[1]).split('.')))
+
+
+# 13.5 М. Ишимов (Наибольшее кол-во единиц в маске)
+# ========================================
+from ipaddress import *
+
+ans = []
+for mask in range(33):
+    net = ip_network(f'151.168.147.193/{mask}', 0)
+    if str(net.network_address) == '151.168.147.128':
+        ans.append(mask)
+print(max(ans))
+
+
+# 13.6 М. Ишимов (Наименьшее кол-во нулей в маске)
+# ========================================
+from ipaddress import *
+
+ans = []
+for mask in range(33):
+    net = ip_network(f'193.22.209.132/{mask}', 0)
+    if str(net.network_address) == '193.22.209.128':
+        ans.append(32 - mask)
+print(min(ans))
+
+
+# 13.7 М. Ишимов (Количество возможных масок)
+# ========================================
+from ipaddress import *
+
+k = 0
+for mask in range(33):
+    net = ip_network(f'90.155.69.100/{mask}', 0)
+    if str(net.network_address) == '90.155.69.0':
+        k += 1
+print(k)
+
+
+# 13.8 Банк/подборка (Наименьший 3-й байт маски)
+# ========================================
+from ipaddress import *
+
+ans = []
+for mask in range(33):
+    net = ip_network(f'111.81.208.27/{mask}', 0)
+    if str(net.network_address) == '111.81.192.0':
+        ans.append(int(str(net.netmask).split('.')[2]))
+print(min(ans))
+
+
+# 13.9 М. Ишимов (Наибольшее кол-во адресов в сети)
+# ========================================
+from ipaddress import *
+
+ans = []
+for mask in range(33):
+    net = ip_network(f'120.216.74.153/{mask}', 0)
+    if str(net.network_address) == '120.216.0.0':
+        ans.append(2 ** (32 - mask))
+print(max(ans))
+
+
+# 13.10 Банк/подборка (Наибольший 3-й байт маски для двух узлов)
+# ========================================
+from ipaddress import *
+
+ans = []
+for mask in range(33):
+    net1 = ip_network(f'193.45.192.104/{mask}', 0)
+    net2 = ip_network(f'193.45.206.210/{mask}', 0)
+    if net1 == net2:
+        ans.append(int(str(net1.netmask).split('.')[2]))
+print(max(ans))
+
+
+# 13.11 ЕГЭ-2024 (Кол-во IP, где единиц кратно 5)
+# ========================================
+from ipaddress import *
+
+net = ip_network('112.160.0.0/255.240.0.0', 0)
+k = 0
+for ip in net:
+    b = f'{ip:b}'
+    if b.count('1') % 5 == 0:
+        k += 1
+print(k)
+
+
+# 13.12 В. Зарянкин (Кол-во IP, единиц не кратно 6 и конец 101)
+# ========================================
+from ipaddress import *
+
+net = ip_network('94.253.128.0/255.255.128.0', 0)
+k = 0
+for ip in net:
+    b = f'{ip:b}'
+    if b.count('1') % 6 != 0 and b[-3:] == '101':
+        k += 1
+print(k)
+
 
 #14
 
@@ -502,13 +581,11 @@ print(20,[s for s in range(1,59) if not f(6,s,1) and f(6,s,3)])
 print(21,[s for s in range(1,59) if not f(6,s,2) and f(6,s,4)])
 
 
-# ##########################################################################
-# ЗАДАНИЕ 23 — Динамическое программирование (Исполнитель)
-# ##########################################################################
-
+#23
 # ==========================================
 # Траектория не содержит числа 7 и содержит 10 (от 25 к 3)
 # ==========================================
+
 def f(x,y):
     if x==y: return 1
     if x<y: return 0
@@ -516,9 +593,12 @@ def f(x,y):
     return f(x-1,y)+f(x-4,y)+f(x//2,y)
 print(f(25,10)*f(10,3))
 
+
 # ==========================================
-# 23.30051 СтатГрад 12.05.2025 базовый уровень (Хотя бы одно из чисел – 14 или 19)
+# 23.30051 СтатГрад 12.05.2025 базовый уровень (Количество программ, Ограничение на траекторию)
+# Траектория содержит хотя бы одно из чисел – 14 или 19
 # ==========================================
+
 def f(x, y):
     if x == y: return 1
     if x > y or x==7: return 0
@@ -528,9 +608,12 @@ x19 = f(4,19)*f(19,31)
 two = f(4,14)*f(14,19)*f(19,31)
 print(x14+x19-two)
 
+
 # ==========================================
-# 23.50026 Сборник С. С. Крылова 2026 (Команда «Поменяй местами»)
+# 23.50026 Сборник С. С. Крылова 2026 (Количество программ)
+# Команда «Поменяй местами» (цифра разряда десятков меньше цифры в разряде единиц)
 # ==========================================
+
 #x=125(1 сотни[0]индекс, 2 десятки[1]индекс, 5 единицы[3]индекс)
 def f(x,y):
     if x==y: return 1
@@ -542,159 +625,118 @@ def f(x,y):
         return f(x+1,y)#используем только первую команду
 print(f(110,154))
 
+# 24.9753 Основная волна 19.06.23 (Y <= 150, накопление строки)
+# ========================================
+s = open('24_9753.txt').readline().strip()
+m = 0
+c = ''
+k = 0
+for x in s:
+    c += x
+    if x == 'Y':
+        k += 1
+    while k > 150:
+        if c[0] == 'Y':
+            k -= 1
+        c = c[1:]
+    m = max(m, len(c))
+print(m)
 
-# ##########################################################################
-# ЗАДАНИЕ 23/24 (Графы из файла) — Поиск оптимального пути во взвешенном графе
-# ##########################################################################
 
-# ==========================================
-# 1. Кратчайший путь (минимальная сумма весов рёбер)
-# ==========================================
-from functools import *
-d = {}
-for s in open('24_23232.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return 10**9
-    return min(f(m,y)+w for m,w in d[x])
-print(int(f(1,100)))
+# 24.9753 Основная волна 19.06.23 (Y <= 150, двойной цикл)
+# ========================================
+s = open('24_9753.txt').readline().strip()
+m = 0
+for i in range(len(s)):
+    k = 0
+    for j in range(i, len(s)):
+        if s[j] == 'Y':
+            k += 1
+        if k > 150:
+            break
+        m = max(m, j - i + 1)
+print(m)
 
-# ==========================================
-# 2. Самый длинный путь (максимальная сумма весов рёбер)
-# ==========================================
-from functools import *
-d = {}
-for s in open('24_23233.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return -10**9
-    return max(f(m,y)+w for m,w in d[x])
-print(int(f(1,100)))
 
-# ==========================================
-# 3. Ограничение по кол-ву ребер
-# ==========================================
+# 24.10105 Демоверсия 2024 (T == 100, накопление строки)
+# ========================================
+s = open('24_10105.txt').readline().strip()
+m = 0
+c = ''
+k = 0
+for x in s:
+    c += x
+    if x == 'T':
+        k += 1
+    while k > 100:
+        if c[0] == 'T':
+            k -= 1
+        c = c[1:]
+    if k == 100:
+        m = max(m, len(c))
+print(m)
 
-# 3.1. Кратчайший путь с ограничением на максимальное число рёбер k (например, k <= 10)
-from functools import *
-d = {}
-for s in open('24_23236.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y,k=0):
-    if x==y: return 0
-    if x not in d or k==10: return 10**9
-    return min(f(m,y,k+1)+w for m,w in d[x])
-print(int(f(1,100)))
 
-# 3.2. Минимальное количество рёбер в пути (+1 вместо +w)
-from functools import *
-d = {}
-for s in open('24_23237.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return 10**9
-    return min(f(m,y)+1 for m,w in d[x])
-print(int(f(1,100)))
+# 24.10105 Демоверсия 2024 (T == 100, двойной цикл)
+# ========================================
+s = open('24_10105.txt').readline().strip()
+m = 0
+for i in range(len(s)):
+    k = 0
+    for j in range(i, len(s)):
+        if s[j] == 'T':
+            k += 1
+        if k > 100:
+            break
+        if k == 100:
+            m = max(m, j - i + 1)
+print(m)
 
-# 3.3. Длина каждого ребра ограничена / подсчет путей
-from functools import *
-d = {}
-for s in open('24_23238.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return 10**9
-    return min(f(m,y)+w for m,w in d[x] if w<=500)
-print(int(f(1,100)))
+# 25.27336 А. Сражаев (7 простых множителей, max > суммы остальных)
+# ========================================
+def fact(x):
+    d = []
+    i = 2
+    while i * i <= x:
+        while x % i == 0:
+            d.append(i)
+            x //= i
+        i += 1
+    if x > 1:
+        d.append(x)
+    return d
 
-# ==========================================
-# 4. Проходящий и непроходящий через определенную вершину
-# ==========================================
 
-# 4.1. ПРОХОДЯЩИЙ через определенную вершину (например, 50)
-from functools import *
-d = {}
-for s in open('24_23234.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return 10**9
-    return min(f(m,y)+w for m,w in d[x])
-print(int(f(1,50)+f(50,100)))
+k = 0
+for x in range(3_909_601, 3_910_000):
+    if k == 5:
+        break
+    d = fact(x)
+    m = max(d) if d else 0
+    if len(d) == 7 and m > sum(d) - m:
+        k += 1
+        print(x, m)
 
-# 4.2. Проходящий ХОТЯ БЫ ЧЕРЕЗ ОДНУ из вершин (например, 50 или 60)
-from functools import *
-d = {}
-for s in open('24_23235.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return 10**9
-    return min(f(m,y)+w for m,w in d[x])
-print(int(min(f(1,50)+f(50,100), f(1,60)+f(60,100))))
 
-# 4.3. Проходящий ОБЯЗАТЕЛЬНО ЧЕРЕЗ ДВЕ вершины (например, 30 и 60 в любом порядке)
-from functools import *
-d = {}
-for s in open('24_23239.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d: return 10**9
-    return min(f(m,y)+w for m,w in d[x])
-print(int(min(f(1,30)+f(30,60)+f(60,100), f(1,60)+f(60,30)+f(30,100))))
+# 25.17879 Демоверсия 2025 (M = min + max делителей, M % 10 == 4)
+# ========================================
+def div(x):
+    d = set()
+    for i in range(2, int(x ** 0.5) + 1):
+        if x % i == 0:
+            d.add(i)
+            d.add(x // i)
+    return sorted(d)
 
-# 4.4. НЕ ПРОХОДЯЩИЙ через определенную вершину (например, 50)
-from functools import *
-d = {}
-for s in open('24_23240.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d or x==50: return 10**9
-    return min(f(m,y)+w for m,w in d[x])
-print(int(f(1,100)))
 
-# 4.5. Проходящий через одну вершину (50) и НЕ ПРОХОДЯЩИЙ через другую (60)
-from functools import *
-d = {}
-for s in open('24_23241.txt'):
-    l,m,w = [float(x) for x in s.split()]
-    if l not in d: d[l] = []
-    d[l].append([m,w])
-@lru_cache(None)
-def f(x,y):
-    if x==y: return 0
-    if x not in d or x==60: return 10**9
-    return min(f(m,y)+w for m,w in d[x])
-print(int(f(1,50)+f(50,100)))
+k = 0
+for x in range(800_001, 801_000):
+    if k == 5:
+        break
+    d = div(x)
+    if len(d) > 1:
+        M = max(d) + min(d)
+        if M % 10 == 4:
+            k += 1
+            print(x, M)
+
